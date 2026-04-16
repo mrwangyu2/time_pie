@@ -1,0 +1,30 @@
+{
+  "version": "1.0",
+  "events": [],
+  "categories": [
+    {
+      "name": "工作",
+      "color": "#E74C3C",
+      "is_default": true,
+      "id": "1156990b-d7df-41ac-b624-257868972ed7"
+    },
+    {
+      "name": "学习",
+      "color": "#3498DB",
+      "is_default": false,
+      "id": "9b3f2ba6-c8a1-432a-b90f-10e58c83ea72"
+    },
+    {
+      "name": "生活",
+      "color": "#27AE60",
+      "is_default": false,
+      "id": "44c8843d-b76e-42a7-b9f2-9d2518237021"
+    }
+  ],
+  "settings": {
+    "theme": "light",
+    "startup_enabled": false,
+    "default_reminder": 15,
+    "minimize_to_tray": true
+  }
+}
