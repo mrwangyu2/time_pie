@@ -1,4 +1,4 @@
-from dataclasses import dataclass, field, asdict
+from dataclasses import dataclass, field, asdict, fields
 from datetime import datetime, date, time
 from enum import Enum
 from typing import Optional
@@ -111,6 +111,6 @@ class AppSettings:
     def from_dict(cls, data: dict) -> 'AppSettings':
         if data is None:
             return cls()
-        valid_fields = {f.name for f in dataclasses.fields(cls)}
+        valid_fields = {f.name for f in fields(cls)}
         filtered_data = {k: v for k, v in data.items() if k in valid_fields}
         return cls(**filtered_data)

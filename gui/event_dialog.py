@@ -8,7 +8,7 @@ from PyQt6.QtWidgets import (
     QLineEdit, QTextEdit, QLabel, QComboBox, QSpinBox,
     QDateEdit, QTimeEdit, QCheckBox, QPushButton,
     QDialogButtonBox, QFrame, QColorDialog, QGroupBox,
-    QMessageBox
+    QMessageBox, QListWidget
 )
 
 from models.event import Event, Priority, RepeatType

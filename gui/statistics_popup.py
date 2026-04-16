@@ -1,4 +1,4 @@
-from PyQt6.QtWidgets import QDialog, QVBoxLayout, QHBoxLayout, QLabel, QTabWidget, QWidget, QFrame, QPushButton
+from PyQt6.QtWidgets import QDialog, QVBoxLayout, QHBoxLayout, QLabel, QTabWidget, QWidget, QFrame, QPushButton, QSizePolicy
 from PyQt6.QtCore import Qt
 from PyQt6.QtGui import QCursor
 from datetime import date, timedelta
@@ -31,15 +31,17 @@ class PriorityBar(QFrame):
     def __init__(self, label: str, count: int, total: int, color: str, parent=None):
         super().__init__(parent)
         layout = QHBoxLayout(self)
-        layout.setContentsMargins(0, 2, 0, 2)
+        layout.setSpacing(8)
         name_label = QLabel(label)
         name_label.setFixedWidth(100)
         name_label.setStyleSheet("color: #212121;")
         layout.addWidget(name_label)
         bar_container = QFrame()
         bar_container.setStyleSheet("background-color: #E0E0E0; border-radius: 3px;")
+        bar_container.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
         bar_layout = QHBoxLayout(bar_container)
         bar_layout.setContentsMargins(0, 0, 0, 0)
+        bar_layout.setSpacing(0)
         bar = QFrame()
         bar.setStyleSheet(f"background-color: {color}; border-radius: 3px;")
         percentage = count / total if total > 0 else 0
@@ -57,7 +59,7 @@ class StatisticsPopup(QDialog):
         super().__init__(parent)
         self.data_service = DataService()
         self.setWindowTitle("统计概览")
-        self.setFixedSize(450, 500)
+        self.setFixedSize(450, 600)
         self.setWindowFlags(Qt.WindowType.Dialog | Qt.WindowType.FramelessWindowHint)
         self._init_ui()
 
@@ -150,7 +152,7 @@ class StatisticsPopup(QDialog):
     def _create_category_tab(self) -> QWidget:
         widget = QWidget()
         layout = QVBoxLayout(widget)
-        layout.setSpacing(15)
+        layout.setSpacing(10)
 
         events = self.data_service.get_events()
         categories = self.data_service.get_categories()
